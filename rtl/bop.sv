@@ -77,7 +77,7 @@ module bop #(
             s_woccupied[0][0] = 1'b0;
         end else if(s_push_i)begin
             s_woccupied[0][0] = 1'b1;
-        end else if(s_pop_i | ~s_roccupied[0][1])begin
+        end else if(s_buffer_we[1])begin
             s_woccupied[0][0] = 1'b0; 
         end else begin
             s_woccupied[0][0] = s_roccupied[0][0]; 
