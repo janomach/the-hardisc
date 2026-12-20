@@ -77,7 +77,7 @@ module bop #(
             s_woccupied[0][0] = 1'b0;
         end else if(s_push_i)begin
             s_woccupied[0][0] = 1'b1;
-        end else if(s_pop_i | ~s_roccupied[0][1])begin
+        end else if(s_pop_i | (~(&s_roccupied[0][SIZE-1:1])))begin
             s_woccupied[0][0] = 1'b0; 
         end else begin
             s_woccupied[0][0] = s_roccupied[0][0]; 
@@ -85,13 +85,13 @@ module bop #(
     end
 
     generate
-        for(genvar i=1;i<SIZE-1;i++)begin : buffer_controler
-            assign s_buffer_we[i] = s_pop_i | (~s_roccupied[0][SIZE-1] | ~s_roccupied[0][i]);
+        for(genvar i=1;i<=SIZE-1;i++)begin : buffer_controler
+            assign s_buffer_we[i] = s_pop_i | (~(&s_roccupied[0][SIZE-1:i]));
             always_comb begin
                 s_wbuffer[i] = s_rbuffer[i-1]; 
                 if(s_flush_i)begin
                     s_woccupied[0][i] = 1'b0;
-                end else if(s_pop_i | (~s_roccupied[0][SIZE-1] | ~s_roccupied[0][i]))begin
+                end else if(s_buffer_we[i])begin
                     s_woccupied[0][i] = s_roccupied[0][i-1]; 
                 end else begin
                     s_woccupied[0][i] = s_roccupied[0][i]; 
@@ -99,16 +99,4 @@ module bop #(
             end
         end
     endgenerate
-
-    assign s_buffer_we[SIZE-1] = s_pop_i | ~s_roccupied[0][SIZE-1];
-    always_comb begin
-        s_wbuffer[SIZE-1] = s_rbuffer[SIZE-2];
-        if(s_flush_i)begin
-            s_woccupied[0][SIZE-1] = 1'b0;
-        end else if(s_pop_i | ~s_roccupied[0][SIZE-1])begin
-            s_woccupied[0][SIZE-1] = s_roccupied[0][SIZE-2];
-        end else begin
-            s_woccupied[0][SIZE-1] = s_roccupied[0][SIZE-1]; 
-        end
-    end
 endmodule
