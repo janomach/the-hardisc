@@ -93,6 +93,10 @@ module ahb_controller_m #(
             r_trans <= 1'd0;
             r_write <= 1'd0;
             r_size <= 2'd2;
+        end else if(r_hresp & r_trans) begin
+            r_trans <= 1'd0;
+            r_write <= 1'd0;
+            r_size <= 2'd2;
         end else if(!s_dp_delayed) begin
             if(s_transfer) begin
                 r_trans <= 1'd1;
