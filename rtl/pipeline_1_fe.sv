@@ -199,7 +199,7 @@ module pipeline_1_fe #(
             );
 
             //Update and control of the BOP
-            assign s_bop_push[i]     = (s_ifb_push[i] & (s_rfe1_inf[i] != 2'b0)) | s_ras_toc_valid[i];
+            assign s_bop_push[i]     = (s_ifb_push[i] & (s_rfe1_inf[i] != 2'b0) & ~s_wo_trreq_fe1[i]) | s_ras_toc_valid[i];
             assign s_bop_wdata[i]    = s_ras_toc_valid[i] ? s_ras_pred_add : s_rfe0_add[i];
             assign s_bop_hazard[i]   = ~s_bop_pop_i[i] & (s_bop_full[i] | (s_bop_afull[i] & (s_rfe1_inf[i] != 2'b0)));
 
