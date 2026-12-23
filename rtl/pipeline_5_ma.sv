@@ -47,7 +47,7 @@ module pipeline_5_ma (
 
     input logic[30:0] s_bop_tadd_i[PROT_2REP],      //predicted target address saved in the BOP
     input logic s_bop_pred_i[PROT_2REP],            //the prediction is prepared in the BOP
-    output logic s_bop_pop_o,                       //pop of the oldest entry in the BOP
+    output logic s_bop_pop_o[PROT_3REP],            //pop of the oldest entry in the BOP
     output logic s_ma_pred_clean_o,                 //clean selected prediction information
     output logic s_ma_pred_btbu_o,                  //update BTB of branch predictor
     output logic s_ma_pred_btrue_o,                 //executed branch has fulfilled condition
@@ -72,7 +72,7 @@ module pipeline_5_ma (
     logic[2:0] s_pc_incr[PROT_3REP];
     logic s_int_pending[PROT_3REP], s_trap_ret[PROT_3REP], s_ma_toc[PROT_3REP], s_trap[PROT_3REP];
     logic s_bru_toc[PROT_3REP], s_rstpp[PROT_3REP], s_prior_rstpp[PROT_3REP], s_pred_bpu[PROT_3REP], s_pred_jpu[PROT_3REP], 
-            s_ma_pred_btbu[PROT_3REP], s_ma_pred_btrue[PROT_3REP];
+            s_ma_pred_btbu[PROT_3REP], s_ma_pred_btrue[PROT_3REP], s_bop_pop[PROT_3REP];
     logic s_itaken[PROT_3REP];
     rf_add s_wmawb_rd[PROT_3REP], s_rmawb_rd[PROT_3REP]; 
     logic[31:0] s_wmawb_val[PROT_3REP],s_rmawb_val[PROT_3REP],s_mawb_val[PROT_3REP];  
@@ -118,7 +118,7 @@ module pipeline_5_ma (
     //program counter output for lower stages
     assign s_pc_o               = s_rpc;
     //Signals for the Predictor and Transfer of Control
-    assign s_bop_pop_o          = s_exma_ictrl_i[0].bru & s_exma_payload_i[0][11];
+    assign s_bop_pop_o          = s_bop_pop;
     assign s_ma_pred_clean_o    = s_exma_imiscon_i[0] == IMISCON_DSCR;
     assign s_ma_pred_btbu_o     = s_ma_pred_btbu[0];
     assign s_ma_pred_btrue_o    = s_ma_pred_btrue[0];
@@ -181,6 +181,9 @@ module pipeline_5_ma (
             //Transfer of control
             assign s_ma_toc_addr[i] = (~(s_rstpp[i] | s_ma_empty[i]) | s_trap[i]) ? s_new_pc[i] : s_rpc[i];
             assign s_ma_toc[i]      = (s_trap[i] | s_bru_toc[i] | s_trap_ret[i] | s_rstpp[i]);
+
+            //Buffer of Predictions
+            assign s_bop_pop[i]     = s_exma_ictrl_i[i].bru & s_exma_payload_i[i][11];
 
             //Stall if a data-bus transfer is extended
             assign s_stall_ma[i]    = (~s_lsu_ready_i[i] | s_lsu_busy_i[i]) & s_exma_ictrl_i[i].lsu;

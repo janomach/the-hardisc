@@ -86,7 +86,7 @@ module hardisc #(
             s_pred_bpu, s_pred_jpu, s_pred_btrue, s_pred_btbu, s_pred_clean, s_lsu_busy[PROT_3REP], s_lsu_approve[PROT_3REP], s_lsu_idempotent[PROT_3REP];
     logic[31:0] s_pc[PROT_3REP], s_mhrdctrl0[PROT_3REP], s_lsu_dp_data;
     logic[30:0] s_bop_tadd[PROT_2REP];
-    logic s_bop_pred[PROT_2REP], s_bop_pop, s_lsu_dp_ready[PROT_3REP], s_lsu_dp_hresp[PROT_3REP], s_lsu_dp_save[PROT_3REP];
+    logic s_bop_pred[PROT_2REP], s_bop_pop[PROT_3REP], s_lsu_dp_ready[PROT_3REP], s_lsu_dp_hresp[PROT_3REP], s_lsu_dp_save[PROT_3REP];
     logic[1:0] s_lsu_einfo[PROT_3REP];
 
     assign s_unrec_err_o[0]   = s_mhrdctrl0[0][2];

@@ -29,7 +29,7 @@ module pipeline_1_fe #(
 
     input logic[31:0] s_mhrdctrl0_i[PROT_3REP],     //settings
 
-    input logic s_bop_pop_i,                        //pop of the oldest entry in the BOP
+    input logic s_bop_pop_i[PROT_3REP],             //pop of the oldest entry in the BOP
     output logic s_bop_pred_o[PROT_2REP],           //the prediction is prepared in the BOP
     output logic[30:0] s_bop_tadd_o[PROT_2REP],     //predicted target address saved in the BOP
 
@@ -201,7 +201,7 @@ module pipeline_1_fe #(
             //Update and control of the BOP
             assign s_bop_push[i]     = (s_ifb_push[i] & (s_rfe1_inf[i] != 2'b0)) | s_ras_toc_valid[i];
             assign s_bop_wdata[i]    = s_ras_toc_valid[i] ? s_ras_pred_add : s_rfe0_add[i];
-            assign s_bop_hazard[i]   = ~s_bop_pop_i & (s_bop_full[i] | (s_bop_afull[i] & (s_rfe1_inf[i] != 2'b0)));
+            assign s_bop_hazard[i]   = ~s_bop_pop_i[i] & (s_bop_full[i] | (s_bop_afull[i] & (s_rfe1_inf[i] != 2'b0)));
 
             bop #(.LABEL("FE_BOP"),.SIZE(`OPTION_BOP_SIZE)) m_bop
             (
@@ -209,7 +209,7 @@ module pipeline_1_fe #(
                 .s_resetn_i(s_resetn_i[i]),
                 .s_flush_i(s_flush_fe[i]),
                 .s_push_i(s_bop_push[i]),
-                .s_pop_i(s_bop_pop_i),
+                .s_pop_i(s_bop_pop_i[i]),
                 .s_data_i(s_bop_wdata[i]),
                 .s_data_o(s_bop_tadd_o[i]),
                 .s_full_o(s_bop_full[i]),
