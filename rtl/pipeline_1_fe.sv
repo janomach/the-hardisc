@@ -158,7 +158,7 @@ module pipeline_1_fe #(
             //RAS barrier, active if BOP is full, prediction is not allowed, last entry of IFB is not valid, or predictor did prediction 
             assign s_ras_toc[i]         = (s_bop_hazard[i] | s_mhrdctrl0_i[i][3] | ~s_ras_pred_free[i] | ~s_ifb_occupied[i][0] | (s_ifb_occupied[i] == 4'b1111)) ? 2'b0 : s_ras_pop;
             assign s_ras_toc_valid[i]   = s_ras_toc[i] != 2'b0;
-            assign s_ras_pred_free[i]   = s_ifb_last_entry[i][37:36] == 2'b0;
+            assign s_ras_pred_free[i]   = (s_ifb_last_entry[i][37:36] == 2'b0) && (s_ifb_last_entry[i][35:33] == IMISCON_FREE);
 
             //Predictor barrier, active if BOP is full or prediction is not allowed
             assign s_pred_toc[i]        = (s_bop_hazard[i] | s_mhrdctrl0_i[i][3] | ~s_pred_taken[1]) ? 2'b0 : s_pred_taken[0] ? 2'b01 : 2'b10;
