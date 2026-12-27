@@ -188,7 +188,7 @@ module csru (
 `endif
 
             assign s_interrupt[i]      = |(s_mie[i] & s_mip[i]) & s_mstatus[i][3];
-            assign s_interrupted[i]    = s_interrupt[i] & ~s_ictrl_i[i].lsu;
+            assign s_interrupted[i]    = s_int_pending[i] & ~s_ictrl_i[i].lsu;
             assign s_exc_active[i]     = s_exception[i] & s_execute[i] & ~s_interrupted[i];
             assign s_int_exc[i]        = s_interrupted[i] | (s_exception[i] & s_execute[i]);
             assign s_int_pending[i]    = s_interrupt[i] | (|s_nmi[i]);
