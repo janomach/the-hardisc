@@ -534,7 +534,7 @@ module csru (
 
 `ifdef PROT_INTF            
             //CSR_ADDRERR is free to receive data if neither FCER nor LCER interrupt is pending
-            assign s_mcsr_addr_free[i] = (~s_mie[i][13] | (s_mie[i][13] & ~s_mip[i][13])) & (~s_mie[i][14] | (s_mie[i][14] & ~s_mip[i][14]));
+            assign s_mcsr_addr_free[i] = (~s_mie[i][13] | (s_mie[i][13] & ~s_mip[i][13])) & (~s_mie[i][14] | (s_mie[i][14] & ~(s_mip[i][14] | s_int_lcer_i[i])));
 
             //If both, FCER and LCER, interrupt sources are enabled, the FCER has higher priority
             assign s_maddrerr_we[i] = ((s_int_fcer[i] & s_mie[i][13]) | (s_mie[i][14] & s_ictrl_i[i].lsu)) || s_csr_refresh[i];
