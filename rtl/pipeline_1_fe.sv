@@ -165,7 +165,7 @@ module pipeline_1_fe #(
             assign s_pred_toc_valid[i]  = s_pred_toc[i] != 2'b0;
 
 `ifdef PROT_PIPE
-            assign s_discrepancy[i]     = s_rfe1_add[0] != s_rfe1_add[1];
+            assign s_discrepancy[i]     = {s_rfe1_utd[0],s_rfe1_add[0]} != {s_rfe1_utd[1],s_rfe1_add[1]};
 `else
             assign s_discrepancy[i]     = 1'b0;
 `endif
